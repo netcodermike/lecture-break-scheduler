@@ -1,0 +1,16 @@
+{
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "app.ps1"
+  ],
+  "expected": {
+    "studyMinutes": 75,
+    "blockMinutes": [
+      25,
+      25,
+      25
+    ]
+  }
+}

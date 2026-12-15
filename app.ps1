@@ -39,7 +39,7 @@ function Invoke-Analysis($Payload) {
 }
 
 try {
-    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable
+    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate
     if ($payload -isnot [System.Collections.IDictionary]) { throw 'Input must be a JSON object' }
     Invoke-Analysis $payload | ConvertTo-Json -Depth 30 -Compress
 } catch {

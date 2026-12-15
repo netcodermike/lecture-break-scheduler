@@ -111,6 +111,16 @@
         "breakMinutes": 9223372036854775807
       },
       "error": "insufficient study time"
+    },
+    {
+      "input": [
+        {
+          "totalMinutes": 95,
+          "blocks": 3,
+          "breakMinutes": 10
+        }
+      ],
+      "error": "Input must be a JSON object"
     }
   ]
 }

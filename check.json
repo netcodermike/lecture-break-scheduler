@@ -12,5 +12,105 @@
       25,
       25
     ]
-  }
+  },
+  "edge_cases": [
+    {
+      "input": {
+        "totalMinutes": 15,
+        "blocks": 4,
+        "breakMinutes": 2
+      },
+      "expected": {
+        "studyMinutes": 9,
+        "blockMinutes": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "breaks": [
+          {
+            "startMinute": 3,
+            "endMinute": 5
+          },
+          {
+            "startMinute": 7,
+            "endMinute": 9
+          },
+          {
+            "startMinute": 11,
+            "endMinute": 13
+          }
+        ],
+        "schedule": [
+          {
+            "startMinute": 0,
+            "endMinute": 3
+          },
+          {
+            "startMinute": 5,
+            "endMinute": 7
+          },
+          {
+            "startMinute": 9,
+            "endMinute": 11
+          },
+          {
+            "startMinute": 13,
+            "endMinute": 15
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "totalMinutes": 9223372036854775807,
+        "blocks": 3,
+        "breakMinutes": 1
+      },
+      "expected": {
+        "studyMinutes": 9223372036854775805,
+        "blockMinutes": [
+          3074457345618258602,
+          3074457345618258602,
+          3074457345618258601
+        ],
+        "schedule": [
+          {
+            "startMinute": 0,
+            "endMinute": 3074457345618258602
+          },
+          {
+            "startMinute": 3074457345618258603,
+            "endMinute": 6148914691236517205
+          },
+          {
+            "startMinute": 6148914691236517206,
+            "endMinute": 9223372036854775807
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "totalMinutes": 3,
+        "blocks": 1,
+        "breakMinutes": 1000
+      },
+      "expected": {
+        "blockMinutes": [
+          3
+        ],
+        "breaks": []
+      }
+    },
+    {
+      "input": {
+        "totalMinutes": 10,
+        "blocks": 3,
+        "breakMinutes": 9223372036854775807
+      },
+      "error": "insufficient study time"
+    }
+  ]
 }
